@@ -1,0 +1,37 @@
+name: Publish GymBody pilot
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Verify and extract release
+        run: |
+          unzip -t release/GymBody_V75_1_Web.zip
+          mkdir -p site
+          unzip -q release/GymBody_V75_1_Web.zip -d site
+          test -s site/index.html
+          test -s site/api.js
+          test -s site/visual-catalog.js
+          touch site/.nojekyll
+          printf 'User-agent: *\nDisallow: /\n' > site/robots.txt
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy to Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
