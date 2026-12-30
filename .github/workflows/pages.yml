@@ -29,7 +29,8 @@ jobs:
           cp release/v75.4/index.html release/v75.4/app.js release/v75.4/style.css release/v75.4/sw.js site/
           cp release/v75.5/index.html release/v75.5/app.js release/v75.5/style.css release/v75.5/sw.js site/
           cp release/v75.6/index.html release/v75.6/app.js release/v75.6/style.css release/v75.6/sw.js site/
-          grep -q '75.6' site/index.html
+          cp release/v75.7/index.html release/v75.7/app.js release/v75.7/style.css release/v75.7/sw.js site/
+          grep -q '75.7' site/index.html
           test -s site/index.html
           test -s site/api.js
           test -s site/visual-catalog.js
