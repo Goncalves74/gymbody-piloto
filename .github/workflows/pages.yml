@@ -25,7 +25,8 @@ jobs:
           mkdir -p site
           unzip -q release/GymBody_V75_1_Web.zip -d site
           cp release/v75.2/index.html release/v75.2/app.js release/v75.2/api.js release/v75.2/sw.js site/
-          grep -q '75.2' site/index.html
+          cp release/v75.3/index.html release/v75.3/app.js release/v75.3/style.css release/v75.3/sw.js site/
+          grep -q '75.3' site/index.html
           test -s site/index.html
           test -s site/api.js
           test -s site/visual-catalog.js
