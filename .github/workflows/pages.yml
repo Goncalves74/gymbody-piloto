@@ -39,10 +39,11 @@ jobs:
           cp -R release/v76.3/media/. site/media/
           cp release/v76.4/index.html release/v76.4/app.js release/v76.4/sw.js release/v76.4/bjj-video-additions-v76.4.js site/
           cp release/v76.5/index.html release/v76.5/app.js release/v76.5/sw.js site/
-          grep -q '76.5' site/index.html
+          cp release/v76.6/index.html release/v76.6/app.js release/v76.6/sw.js site/
+          grep -q '76.6' site/index.html
           node --check site/bjj-video-additions-v76.4.js
           ln -s site dist
-          for test in release/v76.5/tests/*.cjs; do node "$test" || exit 1; done
+          for test in release/v76.6/tests/*.cjs; do node "$test" || exit 1; done
           node --check site/visual-catalog.js
           node --check site/pdf-core.js
           node --check site/app.js
