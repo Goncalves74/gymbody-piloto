@@ -37,7 +37,11 @@ jobs:
           cp release/v76.2/index.html release/v76.2/app.js release/v76.2/style.css release/v76.2/sw.js site/
           cp release/v76.3/index.html release/v76.3/app.js release/v76.3/style.css release/v76.3/sw.js release/v76.3/visual-catalog.js site/
           cp -R release/v76.3/media/. site/media/
-          grep -q '76.3' site/index.html
+          cp release/v76.4/index.html release/v76.4/app.js release/v76.4/sw.js release/v76.4/bjj-video-additions-v76.4.js site/
+          grep -q '76.4' site/index.html
+          node --check site/bjj-video-additions-v76.4.js
+          ln -s site dist
+          for test in release/v76.4/tests/*.cjs; do node "$test" || exit 1; done
           node --check site/visual-catalog.js
           node --check site/pdf-core.js
           node --check site/app.js
