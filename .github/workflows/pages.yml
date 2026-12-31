@@ -33,7 +33,9 @@ jobs:
           cp release/v75.8/index.html release/v75.8/app.js release/v75.8/style.css release/v75.8/sw.js site/
           cp release/v75.9/index.html release/v75.9/app.js release/v75.9/style.css release/v75.9/sw.js site/
           cp release/v76.0/index.html release/v76.0/app.js release/v76.0/style.css release/v76.0/sw.js release/v76.0/bjj-video-catalog.js site/
-          grep -q '76.0' site/index.html
+          cp release/v76.1/index.html release/v76.1/app.js release/v76.1/style.css release/v76.1/sw.js release/v76.1/pdf-core.js site/
+          grep -q '76.1' site/index.html
+          node --check site/pdf-core.js
           node --check site/app.js
           node --check site/sw.js
           node --check site/bjj-video-catalog.js
