@@ -1,0 +1,16 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const node=()=>({addEventListener(){},querySelector(){return node()},style:{},classList:{},dataset:{},innerHTML:'',value:'',close(){},showModal(){},closest(){return this},scrollIntoView(){}});const nodes=new Map();
+const document={querySelector(q){if(!nodes.has(q))nodes.set(q,node());return nodes.get(q)},querySelectorAll(){return[]},addEventListener(){}};
+const ctx=vm.createContext({document,window:{addEventListener(){}},navigator:{onLine:true},localStorage:{getItem(){},setItem(){}},sessionStorage:{getItem(){},setItem(){},removeItem(){}},setTimeout(){},clearTimeout(){},setInterval(){},clearInterval(){},console,Intl,Date,URL,URLSearchParams,crypto:require('node:crypto').webcrypto});
+const run=code=>vm.runInContext(code,ctx);
+run(fs.readFileSync('dist/app.js','utf8').replace(/\nboot\(\)\.catch\([\s\S]*$/,''));
+(async()=>{
+ run("globalThis.api={user:{id:'master'},session:{access_token:'mock'}};S.orgs=[{id:'one',name:'One'},{id:'two',name:'Two'}];S.org=S.orgs[0];S.members=S.orgs.map(o=>({organization_id:o.id,user_id:'master',role:'owner',active:true}));S.area='organization';S.page='athletes';S.data={athletes:[{id:'a',organization_id:'one',display_name:'Alpha',member_number:'001',status:'active'},{id:'b',organization_id:'two',display_name:'Beta',member_number:'001',status:'active'}]};globalThis.calls=[];api.select=async(t,p)=>{calls.push([t,p]);return S.data.athletes};");
+ assert.equal(run("rows('athletes').length"),1);assert.equal(run("rows('athletes')[0].display_name"),"Alpha");assert.match(run("screens.athletes()"),/Alpha/);assert.doesNotMatch(run("screens.athletes()"),/Beta/);
+ run("S.org=S.orgs[1]");assert.match(run("screens.athletes()"),/Beta/);assert.doesNotMatch(run("screens.athletes()"),/Alpha/);console.log('PASS active workspace filters even a mixed response');
+ let res=await run("queryTable('athletes','one','athletes')");assert.equal(res.length,1);assert.equal(res[0].organization_id,'one');assert.equal(run("calls[0][1].organization_id"),'eq.one');console.log('PASS captured organization scope for query and pagination');
+ run("S.data.athletes.push({id:'c',display_name:'Unknown',status:'active'});S.org=null");assert.equal(run("rows('athletes').length"),0);run("S.org=S.orgs[1]");assert.equal(run("rows('athletes').length"),1);console.log('PASS missing organization rejected');
+ run("globalThis.form=null;modal=(title,fields,submit)=>{form={title,fields,submit}};api.rpc=async(name,p)=>{calls.push([name,p]);return true};deleteAthlete(rows('athletes')[0]);");assert.match(run('form.title'),/Two/);ctx.fail={confirmation:'999',confirmed:true};await assert.rejects(run('form.submit(fail)'),/Confirma/);ctx.ok={confirmation:'001',confirmed:true};await run("form.submit(ok)");assert.equal(run("calls.at(-1)[0]"),'delete_athlete_v765');assert.equal(run("calls.at(-1)[1].p_org"),'two');assert.equal(run("rows('athletes').length"),0);console.log('PASS typed confirmation, scoped deletion and list refresh');
+ run("S.org=S.orgs[0];athleteEdit();");assert.ok(!run("form.fields.some(f=>f.name==='member_number')"));assert.match(run('form.title'),/automático/);console.log('PASS number is not editable on registration');
+})().catch(e=>{console.error(e);process.exit(1)});
+
