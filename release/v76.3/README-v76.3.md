@@ -1,0 +1,10 @@
+# GymBody V76.3 — visual coverage across training modules
+31 December 2026. Presentation-only release; no database writes/migration.
+
+Read-only audit of all 1,397 public exercise codes in Supabase: 107 previously had a specific photo or execution reference; 21 additional code associations have now been made, with 38 new local WebP assets. These are exact or explicitly reviewed equivalent references from hitmanrepo/open-exercise-illustrations (CC0, pinned source commit 2786aefa4b36a08faeca8114e0d1eb0af3ef6732). Content-addressed paths preserve the source bytes and Git blob identifiers. See visual-catalog.js for each refKey. No unrelated exercise is automatically substituted.
+
+128 public records now have an exercise-specific execution reference; the remaining 1,269 have a labeled static anatomical/sport card, with primary and secondary muscle masks where the catalogue supports them. These are NOT execution demonstrations. Unknown areas are not highlighted. Private organization images remain scoped to the current organization and use signed URLs; missing/unavailable references fall back to a visible static card. Existing 22 BJJ videos and posters are retained. The generic static technical visual is not an expert-validated illustration of the specific movement.
+
+Library, exercise detail, plan sessions, program selection preview, workout history, exercise select preview, agenda preparation, HYROX stations, Hybrid and BJJ exercise tiles share the visual renderer. PDF export includes execution images when available and a labeled anatomical fallback otherwise; local anatomy asset precached for offline use. The prior versions are retained by overlay. No new Higgsfield expenditure. No changes to role controls, data, existing videos or program prescriptions.
+
+Tests: 159 mocked/regression checks across 15 suites; audit of all 1,397 codes with asset existence confirmed; six V76.3 checks. Physical iPhone/browser visual validation and trainer biomechanical validation remain outstanding. Need continue sourcing individual execution drawings for the 1,269 fallback records.
